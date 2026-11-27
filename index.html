@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ყინულის თათი — ნაყინის სასახლე კატებისთვის</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600&family=Noto+Serif+Georgian:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ვაუ-ეფექტი: ყინულის კარიბჭე, რომელიც გვერდის ჩატვირთვისას იღება -->
+  <div class="gate" aria-hidden="true">
+    <div class="gate__door gate__door--left"></div>
+    <div class="gate__door gate__door--right"></div>
+    <div class="gate__seal">
+      <span class="paw"><i></i><i></i><i></i><i></i><b></b></span>
+    </div>
+  </div>
+
+  <!-- მცვივანი თოვლი -->
+  <div class="snow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__bg" role="img" aria-label="განათებული ყინულის ნაგებობები ჰარბინის ზამთრის ფესტივალზე"></div>
+    <div class="hero__aurora" aria-hidden="true"></div>
+
+    <nav class="nav">
+      <a class="nav__logo" href="#">❄ ყინულის თათი</a>
+      <div class="nav__links">
+        <a href="#flavors">გემოები</a>
+        <a href="#visit">სტუმრობა</a>
+      </div>
+    </nav>
+
+    <div class="hero__content">
+      <p class="hero__kicker">ნაყინის სასახლე კატებისთვის</p>
+      <h1 class="hero__title">ყინულის თათი</h1>
+      <p class="hero__text">სადაც ყველა ბურთულა კრუტუნს იწვევს, ულვაშები კი ფიფქებივით ბრწყინავს.</p>
+      <a class="button" href="#flavors">გემოების ნახვა 🐾</a>
+    </div>
+
+    <div class="icicles" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="flavors" id="flavors">
+      <h2 class="heading">სამეფო გემოები</h2>
+      <p class="lead">მიიტანე კურსორი ბარათთან (ან შეეხე) და ნაყინი გაიღვიძებს.</p>
+
+      <div class="cards">
+        <div class="card-slot">
+          <article class="card card--salmon" tabindex="0">
+            <div class="treat" aria-hidden="true">
+              <span class="scoop">
+                <i class="ear ear--left"></i><i class="ear ear--right"></i>
+                <i class="eye eye--left"></i><i class="eye eye--right"></i>
+                <i class="nose"></i><i class="whiskers"></i>
+              </span>
+              <span class="cone"></span>
+            </div>
+            <h3 class="card__title">ორაგულის ფიფქი</h3>
+            <p class="card__text">ნაზი კრემი ორაგულის სურნელით და ვერცხლისფერი ფიფქებით.</p>
+            <span class="card__price">5 🐟</span>
+          </article>
+        </div>
+
+        <div class="card-slot">
+          <article class="card card--milk" tabindex="0">
+            <div class="treat" aria-hidden="true">
+              <span class="scoop">
+                <i class="ear ear--left"></i><i class="ear ear--right"></i>
+                <i class="eye eye--left"></i><i class="eye eye--right"></i>
+                <i class="nose"></i><i class="whiskers"></i>
+              </span>
+              <span class="cone"></span>
+            </div>
+            <h3 class="card__title">რძის ღრუბელი</h3>
+            <p class="card__text">ულაქტოზო რძის ფუმფულა ბურთულა, რბილი, როგორც საყვარელი პლედი.</p>
+            <span class="card__price">4 🐟</span>
+          </article>
+        </div>
+
+        <div class="card-slot">
+          <article class="card card--aurora" tabindex="0">
+            <div class="treat" aria-hidden="true">
+              <span class="scoop">
+                <i class="ear ear--left"></i><i class="ear ear--right"></i>
+                <i class="eye eye--left"></i><i class="eye eye--right"></i>
+                <i class="nose"></i><i class="whiskers"></i>
+              </span>
+              <span class="cone"></span>
+            </div>
+            <h3 class="card__title">ჩრდილოეთის თინუსი</h3>
+            <p class="card__text">ცივი, ფერადი და ცოტა ჯადოსნური — პოლარული ნათების გემოთი.</p>
+            <span class="card__price">7 🐟</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="parallax">
+      <blockquote class="quote">
+        <p>„ულვაშები გამეყინა, მაგრამ ნამდვილად ღირდა.“</p>
+        <footer>— ბატონი ფუმფულა, მუდმივი სტუმარი</footer>
+      </blockquote>
+    </section>
+
+    <section class="visit" id="visit">
+      <h2 class="heading">ეწვიე სასახლეს</h2>
+      <ul class="rules">
+        <li><span>🕚</span>ყოველდღე 11:00-დან პირველ ვარსკვლავამდე</li>
+        <li><span>🐾</span>კლანჭები შესასვლელთან დამალე</li>
+        <li><span>😴</span>ძილი ნებადართულია ყველა სავარძელზე</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 ყინულის თათი · გამოგონილი მაღაზია. ნამდვილ კატას ადამიანის ნაყინი არ აჭამოთ.</p>
+    <p class="footer__credit">
+      ფოტო: <a href="https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3237677647).jpg">Rincewind42, Wikimedia Commons</a>,
+      <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (ამოჭრილი და გამუქებული)
+    </p>
+  </footer>
+
+</body>
+</html>

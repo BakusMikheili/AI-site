@@ -1,0 +1,767 @@
+/* ფერების პალიტრა: ერთ ადგილას შესაცვლელი ცვლადები */
+:root {
+  --night: #071433;
+  --deep: #0d2457;
+  --ice: #bfeaff;
+  --snow: #f4fbff;
+  --mint: #7dffd4;
+  --violet: #b59cff;
+  --salmon: #ff9c8a;
+  --title-font: "Noto Serif Georgian", Georgia, serif;
+  --body-font: "Noto Sans Georgian", system-ui, sans-serif;
+}
+
+/* ყველა ელემენტის ზომაში padding და ჩარჩო ითვლება, ზედმეტი დაშორებები ნულდება */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ბმულზე დაჭერისას გვერდი რბილად ჩამოდის */
+html {
+  scroll-behavior: smooth;
+}
+
+/* გვერდის ძირითადი ფონი, შრიფტი და ტექსტის ფერი */
+body {
+  background: var(--night);
+  color: var(--snow);
+  font-family: var(--body-font);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* კლავიატურით ნავიგაციისას აქტიური ბმული მკაფიოდ ჩანს */
+a:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 4px;
+}
+
+/* ===== ვაუ-ეფექტი: ყინულის კარიბჭე ===== */
+
+/* მთელ ეკრანს ფარავს და გაღების შემდეგ ქრება */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  perspective: 1600px;
+  animation: gate-vanish 0.01s linear 3s forwards;
+}
+
+/* კარის ფრთა: გაყინული მინის ფენები და ბზინვარება */
+.gate__door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background:
+    repeating-linear-gradient(60deg, transparent 0 70px, rgba(255, 255, 255, 0.22) 71px 73px, transparent 74px 150px),
+    repeating-linear-gradient(-60deg, transparent 0 90px, rgba(255, 255, 255, 0.14) 91px 92px, transparent 93px 180px),
+    linear-gradient(160deg, #e9f9ff, #8fd0f5 40%, #3c78bd 75%, #1b3f80);
+  box-shadow: inset 0 0 90px rgba(255, 255, 255, 0.75);
+}
+
+/* მარცხენა ფრთა: ანჯამა მარცხნივაა და შიგნით იღება */
+.gate__door--left {
+  left: 0;
+  transform-origin: left center;
+  animation: open-left 1.6s cubic-bezier(0.7, 0, 0.25, 1) 1.3s forwards;
+}
+
+/* მარჯვენა ფრთა: ანჯამა მარჯვნივაა და შიგნით იღება */
+.gate__door--right {
+  right: 0;
+  transform-origin: right center;
+  animation: open-right 1.6s cubic-bezier(0.7, 0, 0.25, 1) 1.3s forwards;
+}
+
+/* მრგვალი ბეჭედი კარის შუაში */
+.gate__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #a9ddff 70%);
+  transform: translate(-50%, -50%);
+  animation: seal-melt 1.5s ease-in-out forwards;
+}
+
+/* კატის თათის საერთო ჩარჩო */
+.paw {
+  position: relative;
+  width: 80px;
+  height: 76px;
+}
+
+/* თათის ოთხივე თითი და ბალიში ერთ ფერში */
+.paw i, .paw b {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--deep);
+}
+
+/* ოთხი პატარა თითის ზომა */
+.paw i {
+  width: 18px;
+  height: 25px;
+}
+
+/* პირველი თითის ადგილი */
+.paw i:nth-child(1) { left: 0; top: 22px; transform: rotate(-28deg); }
+
+/* მეორე თითის ადგილი */
+.paw i:nth-child(2) { left: 18px; top: 0; transform: rotate(-8deg); }
+
+/* მესამე თითის ადგილი */
+.paw i:nth-child(3) { right: 18px; top: 0; transform: rotate(8deg); }
+
+/* მეოთხე თითის ადგილი */
+.paw i:nth-child(4) { right: 0; top: 22px; transform: rotate(28deg); }
+
+/* თათის დიდი ბალიში */
+.paw b {
+  left: 18px;
+  bottom: 0;
+  width: 44px;
+  height: 39px;
+  border-radius: 50% 50% 45% 45%;
+}
+
+/* ===== თოვლი ===== */
+
+/* თოვლის გამჭვირვალე ფენა, რომელიც დაჭერას ხელს არ უშლის */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ორი ფენის საერთო პარამეტრები: ეკრანზე მაღალია, რომ ცარიელი ზოლი არ დარჩეს */
+.snow::before, .snow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* ახლო, მსხვილი ფიფქები */
+.snow::before {
+  top: -600px;
+  background-image:
+    radial-gradient(circle 3px at 40px 80px, #fff 90%, transparent),
+    radial-gradient(circle 2px at 210px 260px, #fff 90%, transparent),
+    radial-gradient(circle 4px at 120px 470px, rgba(255, 255, 255, 0.8) 60%, transparent),
+    radial-gradient(circle 2px at 270px 550px, #fff 90%, transparent);
+  background-size: 300px 600px;
+  animation: snowfall-near 11s linear infinite;
+}
+
+/* შორეული, წვრილი და ნელი ფიფქები */
+.snow::after {
+  top: -400px;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle 1.5px at 30px 40px, #fff 90%, transparent),
+    radial-gradient(circle 1px at 140px 190px, #fff 90%, transparent),
+    radial-gradient(circle 1.5px at 80px 320px, #fff 90%, transparent);
+  background-size: 180px 400px;
+  animation: snowfall-far 16s linear infinite;
+}
+
+/* ===== Hero ===== */
+
+/* პირველი ეკრანი; clip-path ჭრის უძრავ ფონს და ქმნის პარალაქსს */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  clip-path: inset(0);
+}
+
+/* ფონის ფოტო უძრავად დგას; თუ ფოტო ვერ ჩაიტვირთა, ქვედა გრადიენტი ჩანს */
+.hero__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(7, 20, 51, 0.65), rgba(7, 20, 51, 0.25) 45%, rgba(7, 20, 51, 0.85)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Snow_and_Ice_World_festival_in_Harbin,_China_(3237677647).jpg?width=1920") center / cover no-repeat,
+    linear-gradient(180deg, #081844, #2a65a8 65%, #bfeaff);
+  animation: slow-zoom 24s ease-in-out infinite alternate;
+}
+
+/* ფოტოს თავზე მოლივლივე პოლარული ნათება */
+.hero__aurora {
+  position: absolute;
+  inset: -20% -20% 35%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 40% 30% at 25% 40%, rgba(125, 255, 212, 0.45), transparent 70%),
+    radial-gradient(ellipse 45% 25% at 70% 30%, rgba(181, 156, 255, 0.5), transparent 70%);
+  filter: blur(30px);
+  mix-blend-mode: screen;
+  animation: aurora-wave 9s ease-in-out infinite alternate;
+}
+
+/* ზედა მენიუ: ლოგო მარცხნივ, ბმულები მარჯვნივ */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px clamp(16px, 5vw, 64px);
+}
+
+/* მენიუს ბმულების სტილი */
+.nav a {
+  color: var(--snow);
+  text-decoration: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ლოგოს შრიფტი */
+.nav__logo {
+  font-family: var(--title-font);
+  font-weight: 700;
+}
+
+/* ბმულებს შორის დაშორება */
+.nav__links {
+  display: flex;
+  gap: 24px;
+}
+
+/* მენიუს ბმული კურსორზე პიტნისფერი ხდება */
+.nav__links a:hover {
+  color: var(--mint);
+}
+
+/* სათაური და ღილაკი ეკრანის ცენტრში */
+.hero__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 140px;
+  text-align: center;
+}
+
+/* hero-ს ელემენტები კარიბჭის გაღებისას რიგრიგობით ამოდის */
+.hero__content > * {
+  animation: rise 1s ease-out both;
+}
+
+/* პატარა ზედა წარწერის დაყოვნება და ფერი */
+.hero__kicker {
+  color: var(--mint);
+  font-weight: 600;
+  text-shadow: 0 2px 10px #000;
+  animation-delay: 2s;
+}
+
+/* დიდი სათაური გაყინული გრადიენტით და გადამავალი ბზინვით */
+.hero__title {
+  font-family: var(--title-font);
+  font-size: clamp(2.4rem, 9vw, 7rem);
+  font-weight: 900;
+  line-height: 1.25;
+  background: linear-gradient(110deg, #fff 30%, #8fdcff 45%, #fff 50%, #c9b8ff 65%, #fff 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(0, 20, 70, 0.8));
+  animation: rise 1s ease-out 2.2s both, shimmer 5s linear 3s infinite;
+}
+
+/* აღწერის სიგანე და დაყოვნება */
+.hero__text {
+  max-width: 34rem;
+  margin: 12px 0 32px;
+  font-size: 1.15rem;
+  text-shadow: 0 2px 10px #000;
+  animation-delay: 2.4s;
+}
+
+/* მთავარი ღილაკი მრგვალი ფორმითა და ნათებით */
+.button {
+  padding: 14px 34px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #fff, var(--ice));
+  color: var(--deep);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 30px rgba(191, 234, 255, 0.6);
+  transition: translate 0.25s, box-shadow 0.25s;
+  animation-delay: 2.6s;
+}
+
+/* ღილაკი კურსორზე ოდნავ იწევს და უფრო ანათებს */
+.button:hover {
+  translate: 0 -4px;
+  box-shadow: 0 0 50px var(--mint);
+}
+
+/* ყინულის წვეტიანი კრისტალები hero-ს ქვედა კიდეზე */
+.icicles {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 80px;
+  background: var(--night);
+  clip-path: polygon(0 55%, 5% 85%, 9% 25%, 14% 80%, 20% 50%, 25% 90%, 31% 10%, 36% 75%, 43% 45%, 49% 88%, 55% 20%, 61% 82%, 67% 48%, 72% 92%, 79% 5%, 84% 78%, 90% 40%, 95% 86%, 100% 30%, 100% 100%, 0 100%);
+}
+
+/* ===== ბარათები ===== */
+
+/* გემოების სექციის შიდა დაშორებები და ფონის ნათება */
+.flavors {
+  padding: 72px 16px 110px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, var(--deep), var(--night) 70%);
+}
+
+/* სექციების სათაურები */
+.heading {
+  font-family: var(--title-font);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: var(--ice);
+  text-shadow: 0 0 24px rgba(143, 220, 255, 0.6);
+}
+
+/* სათაურის ქვეშ მოკლე ახსნა */
+.lead {
+  margin: 8px 0 56px;
+  opacity: 0.8;
+}
+
+/* სამი ბარათის ბადე, ვიწრო ეკრანზე თავისით ერთ სვეტად ლაგდება */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* ბარათი: მინის ეფექტი; --accent თითოეულის საკუთარი ფერია */
+.card {
+  --accent: var(--ice);
+  position: relative;
+  height: 100%;
+  padding: 40px 24px 32px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 140px 140px 28px 28px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(8px);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.4), box-shadow 0.45s, border-color 0.45s;
+}
+
+/* ორაგულის ბარათის ფერი */
+.card--salmon { --accent: var(--salmon); }
+
+/* რძის ბარათის ფერი */
+.card--milk { --accent: #ffeab0; }
+
+/* პოლარული ბარათის ფერი */
+.card--aurora { --accent: var(--mint); }
+
+/* დამალული ბზინვის ზოლი ბარათის მარცხნივ */
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -80%;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+/* hover: ბარათი იწევს, იხრება და საკუთარი ფერით ანათებს */
+.card-slot:hover .card, .card:focus {
+  transform: translateY(-18px) rotate(-1.5deg) scale(1.03);
+  border-color: var(--accent);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45), 0 0 40px var(--accent);
+  outline: none;
+}
+
+/* hover: ბზინვის ზოლი ბარათს გადაუვლის */
+.card-slot:hover .card::after, .card:focus::after {
+  left: 140%;
+  transition: left 0.8s ease;
+}
+
+/* ნაყინის (ბურთულა + კონუსი) ადგილი ბარათში */
+.treat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* კატის სახიანი ნაყინის ბურთულა */
+.scoop {
+  position: relative;
+  z-index: 1;
+  width: 112px;
+  height: 100px;
+  border-radius: 50% 50% 44% 44%;
+  background: radial-gradient(circle at 32% 28%, #fff, var(--accent) 60%);
+}
+
+/* ყურების საერთო სამკუთხა ფორმა */
+.ear {
+  position: absolute;
+  top: -14px;
+  z-index: -1;
+  width: 40px;
+  height: 48px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transition: rotate 0.3s;
+}
+
+/* მარცხენა ყური */
+.ear--left { left: 6px; rotate: -22deg; }
+
+/* მარჯვენა ყური */
+.ear--right { right: 6px; rotate: 22deg; }
+
+/* თვალები, რომლებიც დროდადრო ახამხამებს */
+.eye {
+  position: absolute;
+  top: 42px;
+  width: 12px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 30%, #fff 18%, var(--night) 24%);
+  animation: blink 4s infinite;
+}
+
+/* მარცხენა თვალის ადგილი */
+.eye--left { left: 30px; }
+
+/* მარჯვენა თვალის ადგილი */
+.eye--right { right: 30px; }
+
+/* ვარდისფერი ცხვირი */
+.nose {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  width: 12px;
+  height: 8px;
+  border-radius: 40% 40% 60% 60%;
+  background: #e5607d;
+  translate: -50% 0;
+}
+
+/* ულვაშები: სამ-სამი ხაზი ორივე მხარეს */
+.whiskers {
+  position: absolute;
+  top: 62px;
+  left: -10px;
+  right: -10px;
+  height: 18px;
+  background: repeating-linear-gradient(180deg, rgba(7, 20, 51, 0.65) 0 1.5px, transparent 1.5px 7px);
+  -webkit-mask: linear-gradient(90deg, #000 28%, transparent 28% 72%, #000 72%);
+  mask: linear-gradient(90deg, #000 28%, transparent 28% 72%, #000 72%);
+}
+
+/* ვაფლის კონუსი უჯრებიანი ნახატით */
+.cone {
+  width: 76px;
+  height: 86px;
+  margin-top: -14px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 11px, rgba(120, 65, 20, 0.5) 11px 13px),
+    repeating-linear-gradient(-45deg, transparent 0 11px, rgba(120, 65, 20, 0.5) 11px 13px),
+    linear-gradient(90deg, #f4c27a, #c9873f);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* hover: ნაყინი ხტუნავს */
+.card-slot:hover .treat, .card:focus .treat {
+  animation: happy-hop 0.9s ease-in-out infinite;
+}
+
+/* hover: მარცხენა ყური ცქმუტავს */
+.card-slot:hover .ear--left, .card:focus .ear--left { rotate: -38deg; }
+
+/* hover: მარჯვენა ყური ცქმუტავს */
+.card-slot:hover .ear--right, .card:focus .ear--right { rotate: 38deg; }
+
+/* გემოს სახელი */
+.card__title {
+  font-family: var(--title-font);
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+/* გემოს აღწერა */
+.card__text {
+  margin: 8px 0 18px;
+  font-size: 0.95rem;
+}
+
+/* ფასის მრგვალი ნიშანი */
+.card__price {
+  display: inline-block;
+  padding: 4px 20px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: var(--night);
+  font-weight: 600;
+}
+
+/* ===== პარალაქსი ===== */
+
+/* ციტატის სექცია: ჩარჩო, რომლის მიღმაც ფონი უძრავად რჩება */
+.parallax {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 75vh;
+  padding: 48px 16px;
+  clip-path: inset(0);
+}
+
+/* უძრავი ფენა: მთვარე, ნათება და იგივე ფოტო */
+.parallax::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 80% 22%, #fff 0 38px, rgba(255, 255, 255, 0.25) 40px, transparent 130px),
+    linear-gradient(rgba(30, 20, 90, 0.55), rgba(5, 70, 90, 0.55)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Snow_and_Ice_World_festival_in_Harbin,_China_(3237677647).jpg?width=1920") center bottom / cover no-repeat,
+    linear-gradient(180deg, #24186b, #11738a);
+}
+
+/* უძრავი წინა პლანი: ყინულის სასახლის კოშკების სილუეტი */
+.parallax::after {
+  content: "";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: 56vh;
+  background: linear-gradient(180deg, rgba(220, 247, 255, 0.85), rgba(80, 150, 210, 0.9));
+  clip-path: polygon(0 100%, 0 62%, 6% 62%, 9% 30%, 12% 62%, 20% 62%, 20% 45%, 24% 12%, 28% 45%, 28% 70%, 40% 70%, 40% 38%, 44% 38%, 50% 0, 56% 38%, 60% 38%, 60% 70%, 72% 70%, 72% 45%, 76% 12%, 80% 45%, 80% 62%, 88% 62%, 91% 30%, 94% 62%, 100% 62%, 100% 100%);
+}
+
+/* ციტატის ნახევრად გამჭვირვალე ფირფიტა */
+.quote {
+  max-width: 640px;
+  padding: 36px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 28px;
+  background: rgba(7, 20, 51, 0.65);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+/* ციტატის ტექსტი */
+.quote p {
+  font-family: var(--title-font);
+  font-size: clamp(1.3rem, 3.5vw, 2rem);
+}
+
+/* ციტატის ავტორი */
+.quote footer {
+  margin-top: 12px;
+  color: var(--mint);
+}
+
+/* ===== სტუმრობა და ქვედა ნაწილი ===== */
+
+/* სტუმრობის სექციის დაშორებები */
+.visit {
+  padding: 88px 16px;
+  text-align: center;
+}
+
+/* წესების სია მწკრივად, საჭიროებისას ახალ ხაზზე გადადის */
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 36px;
+  list-style: none;
+}
+
+/* ერთი წესის ფილა */
+.rules li {
+  width: 240px;
+  padding: 24px 18px;
+  border: 1px dashed rgba(191, 234, 255, 0.5);
+  border-radius: 22px;
+}
+
+/* წესის დიდი ემოჯი, რომელიც ჰაერში ტივტივებს */
+.rules span {
+  display: block;
+  font-size: 2.4rem;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+/* გვერდის ბოლო */
+.footer {
+  padding: 28px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ფოტოს ავტორის მითითება */
+.footer__credit {
+  margin-top: 6px;
+  opacity: 0.75;
+}
+
+/* ქვედა ნაწილის ბმულების ფერი */
+.footer a {
+  color: var(--ice);
+}
+
+/* ===== ჩემი @keyframes ანიმაციები ===== */
+
+/* მარცხენა კარი სიღრმეში იღება */
+@keyframes open-left {
+  /* ბოლო მდგომარეობა: გაღებული და ეკრანს გასული */
+  to { transform: translateX(-100%) rotateY(55deg); }
+}
+
+/* მარჯვენა კარი სიღრმეში იღება */
+@keyframes open-right {
+  /* ბოლო მდგომარეობა: გაღებული და ეკრანს გასული */
+  to { transform: translateX(100%) rotateY(-55deg); }
+}
+
+/* თათიანი ბეჭედი ტრიალდება და დნება */
+@keyframes seal-melt {
+  /* ნახევარ გზაზე ოდნავ იზრდება */
+  55% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  /* ბოლოს ტრიალით ქრება */
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(200deg); }
+}
+
+/* კარიბჭე საბოლოოდ იმალება */
+@keyframes gate-vanish {
+  /* უხილავი მდგომარეობა */
+  to { visibility: hidden; }
+}
+
+/* მსხვილი ფიფქები ერთი ფილის სიმაღლეზე ცვივა და უწყვეტად მეორდება */
+@keyframes snowfall-near {
+  /* ბოლო წერტილი */
+  to { transform: translateY(600px); }
+}
+
+/* წვრილი ფიფქების ცვენა */
+@keyframes snowfall-far {
+  /* ბოლო წერტილი */
+  to { transform: translateY(400px); }
+}
+
+/* ფონის ფოტო ნელა ახლოვდება */
+@keyframes slow-zoom {
+  /* მაქსიმალური მიახლოება */
+  to { transform: scale(1.1); }
+}
+
+/* პოლარული ნათება გვერდიდან გვერდზე ლივლივებს */
+@keyframes aurora-wave {
+  /* საწყისი მდებარეობა */
+  from { transform: translateX(-8%) skewX(-8deg); opacity: 0.6; }
+  /* საბოლოო მდებარეობა */
+  to { transform: translateX(8%) skewX(10deg); opacity: 1; }
+}
+
+/* ელემენტი ქვემოდან ამოდის და ჩნდება */
+@keyframes rise {
+  /* საწყისი: ქვემოთ და უხილავი */
+  from { opacity: 0; transform: translateY(40px); }
+  /* საბოლოო: თავის ადგილზე */
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* სათაურზე ბზინვა გადადის */
+@keyframes shimmer {
+  /* გრადიენტის საწყისი ადგილი */
+  from { background-position: 100% 0; }
+  /* გრადიენტის საბოლოო ადგილი */
+  to { background-position: -150% 0; }
+}
+
+/* კატის თვალების ხამხამი */
+@keyframes blink {
+  /* უმეტესად ღიაა */
+  0%, 92%, 100% { scale: 1 1; }
+  /* წამით იხუჭება */
+  96% { scale: 1 0.1; }
+}
+
+/* ნაყინის მხიარული ხტუნვა */
+@keyframes happy-hop {
+  /* საწყისი და ბოლო პოზა */
+  0%, 100% { transform: translateY(0) rotate(0); }
+  /* ახტომა მარცხნივ გადახრით */
+  30% { transform: translateY(-14px) rotate(-7deg); }
+  /* ახტომა მარჯვნივ გადახრით */
+  65% { transform: translateY(-6px) rotate(7deg); }
+}
+
+/* მსუბუქი ტივტივი ზემოთ-ქვემოთ */
+@keyframes float {
+  /* ყველაზე მაღალი წერტილი */
+  50% { transform: translateY(-9px); }
+}
+
+/* ===== სქროლზე გამოჩენა და ხელმისაწვდომობა ===== */
+
+/* მხოლოდ იმ ბრაუზერებში, რომლებსაც სქროლზე მიბმული ანიმაცია შეუძლიათ */
+@supports (animation-timeline: view()) {
+  /* ბარათები ეკრანზე შემოსვლისას ამოცურდება */
+  .card-slot {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+/* ვისაც მოწყობილობაზე მოძრაობა შემცირებული აქვს */
+@media (prefers-reduced-motion: reduce) {
+  /* რბილი სქროლი ითიშება */
+  html { scroll-behavior: auto; }
+
+  /* ყველა ანიმაცია და გადასვლა ჩერდება */
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* კარიბჭე და თოვლი საერთოდ არ ჩანს */
+  .gate, .snow { display: none; }
+}
